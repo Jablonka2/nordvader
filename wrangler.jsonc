@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nordvader",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-07-16",
+
+  "assets": {
+    // The app itself. Served straight from Cloudflare's edge — these requests
+    // never invoke the Worker, so they don't count against your request quota.
+    "directory": "./public/",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+
+    // Only these paths run the Worker; everything else is served as a static
+    // asset first. Patterns must start with "/" (or "!/" to exclude).
+    "run_worker_first": ["/smhi", "/yr", "/dmi", "/radar"]
+  },
+
+  "observability": { "enabled": true },
+
+  // Non-secret defaults. Override USER_AGENT here (or as a secret) with a real
+  // contact — MET Norway's terms require it.
+  "vars": {
+    // "USER_AGENT": "nordvader-weather/1.0 example.com (you@example.com)",
+    // "RADAR_UPSTREAM": "https://your-librewxr.example.com/weather-maps.json",
+    // "RADAR_KEY": ""
+  }
+}
